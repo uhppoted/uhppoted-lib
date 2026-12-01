@@ -14,7 +14,8 @@ type HTTPD struct {
 	TLSCertificate           string `conf:"tls.certificate"`
 	TLSKey                   string `conf:"tls.key"`
 	RequireClientCertificate bool   `conf:"tls.client.certificates.required"`
-	Security                 struct {
+
+	Security struct {
 		Auth          string `conf:"auth"`
 		AuthDB        string `conf:"local.db"`
 		CookieMaxAge  int    `conf:"cookie.max-age"`
@@ -27,8 +28,10 @@ type HTTPD struct {
 			Login  string `conf:"login"`
 		} `conf:"otp"`
 	} `conf:"security"`
+
 	RequestTimeout time.Duration `conf:"request.timeout"`
-	System         struct {
+
+	System struct {
 		Interfaces  string        `conf:"interfaces"`
 		Controllers string        `conf:"controllers"`
 		Doors       string        `conf:"doors"`
@@ -46,6 +49,7 @@ type HTTPD struct {
 			CacheExpiry time.Duration `conf:"expires"`
 		} `conf:"windows"`
 	} `conf:"system"`
+
 	DB struct {
 		Rules struct {
 			ACL         string `conf:"acl"`
@@ -74,6 +78,10 @@ type HTTPD struct {
 		DefaultStartDate string `conf:"default-start-date"`
 		DefaultEndDate   string `conf:"default-end-date"`
 	} `conf:"cards"`
+
+	Users struct {
+		RestoreLocked bool `conf:"restore-locked-status"`
+	} `conf:"users"`
 }
 
 func NewHTTPD() *HTTPD {
@@ -215,6 +223,12 @@ func NewHTTPD() *HTTPD {
 		}{
 			DefaultStartDate: "",
 			DefaultEndDate:   "",
+		},
+
+		Users: struct {
+			RestoreLocked bool `conf:"restore-locked-status"`
+		}{
+			RestoreLocked: true,
 		},
 	}
 }

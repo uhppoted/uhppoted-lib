@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+1. Added _users.restore-locked-status_ to the HTTPD configuration (default _true_).
+
 
 ## [0.9.1](https://codeberg.org/uhppoted/uhppoted-lib/releases/tag/v0.9.1) - 2026-10-06
 

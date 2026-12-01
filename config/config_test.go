@@ -475,6 +475,7 @@ func TestDefaultConfigWrite(t *testing.T) {
 ; httpd.firstcard.enabled = false
 ; httpd.cards.default-start-date = 
 ; httpd.cards.default-end-date = 
+; httpd.users.restore-locked-status = true
 
 # Wild Apricot
 ; wild-apricot.http.client-timeout = 10s
@@ -678,6 +679,7 @@ httpd.retention = 5h30m0s
 ; httpd.firstcard.enabled = false
 ; httpd.cards.default-start-date = 
 ; httpd.cards.default-end-date = 
+; httpd.users.restore-locked-status = true
 
 # Wild Apricot
 ; wild-apricot.http.client-timeout = 10s
